@@ -1,0 +1,1 @@
+function e(e,t,n){let r=Math.min(1,Math.max(0,(n-e)/(t-e)));return r*r*(3-2*r)}var t=(e,t,n)=>e<t?t:e>n?n:e,n=(e,t,n)=>e+(t-e)*n;function r(e,t){let n=t-e;for(;n>Math.PI;)n-=Math.PI*2;for(;n<-Math.PI;)n+=Math.PI*2;return n}function i(e,t,n){return e+r(e,t)*n}export{e as a,i,t as n,n as r,r as t};
