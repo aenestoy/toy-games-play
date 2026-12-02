@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Raidzone Ses Karşılaştırması (Önce / Sonra)</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; font: 15px/1.5 system-ui, -apple-system, sans-serif; background: #0d1117; color: #e6edf3; padding: 20px; }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    h1 { font-size: 22px; margin: 0 0 8px; }
+    .sub { color: #8b949e; margin: 0 0 18px; }
+    .playbtn { display: inline-block; background: #238636; color: #fff; text-decoration: none; font-weight: 600; padding: 10px 16px; border-radius: 8px; margin-bottom: 22px; }
+    .playbtn:hover { background: #2ea043; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+    .card h2 { font-size: 16px; margin: 0 0 6px; color: #f0f6fc; }
+    .desc { font-size: 13px; color: #8b949e; margin: 0 0 12px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 680px) { .row { grid-template-columns: 1fr; } }
+    .col { background: #0d1117; border: 1px solid #21262d; border-radius: 8px; padding: 10px 12px; }
+    .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 99px; margin-bottom: 8px; }
+    .old { background: #3d1e20; color: #ff9492; }
+    .new { background: #133a22; color: #56d364; }
+    audio { width: 100%; height: 38px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Raidzone Ses Karşılaştırması (Önce / Sonra)</h1>
+    <p class="sub">Ana oyuna (<code>raidzone/</code>) dokunulmadı. Aşağıdan her kategorinin eski ve yeni hâlini yan yana dinleyebilir veya yeni seslerle oyunu ayrı linkte deneyebilirsin.</p>
+    <a class="playbtn" href="./?st=0">Yeni Seslerle Oyunu Dene (raidzone-ses/)</a>
+
+    <div class="card">
+      <h2>1. Silahlar (1–8): P9, Viper SMG, Breacher 12, AK, Longshot, Kestrel, Magnum R6, Wasp PDW</h2>
+      <p class="desc">Her silah: kendi atışı → susturuculu → 25 m bot + 120 m uzak. Magnum ve tüfekler güçlendi, susturucular yenilendi.</p>
+      <div class="row">
+        <div class="col"><span class="tag old">Önce (ce6147f54)</span><audio controls preload="none" src="./reels/old/01-guns-1-to-8.mp3"></audio></div>
+        <div class="col"><span class="tag new">Sonra (269bc6b89)</span><audio controls preload="none" src="./reels/new/01-guns-1-to-8.mp3"></audio></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Silahlar (9–16): Bulldog S12, Falcon M4, Talon BP, Warden DMR, Goliath .50, Grinder LMG, Ranger BR, Coach Gun</h2>
+      <p class="desc">Goliath .50, Bulldog ve LMG güçlendi; M4, Talon, LMG ve Ranger'a seri atış kesitleri eklendi.</p>
+      <div class="row">
+        <div class="col"><span class="tag old">Önce</span><audio controls preload="none" src="./reels/old/02-guns-9-to-16.mp3"></audio></div>
+        <div class="col"><span class="tag new">Sonra</span><audio controls preload="none" src="./reels/new/02-guns-9-to-16.mp3"></audio></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Şarjör, Mekanikler, İç Mekân AK ve El Bombası</h2>
+      <p class="desc">Magnum tamburu, Coach Gun, pompalı doldurma, beton iç mekân yankısı ve ağır el bombası sekmesi + patlama.</p>
+      <div class="row">
+        <div class="col"><span class="tag old">Önce</span><audio controls preload="none" src="./reels/old/03-reloads-exp.mp3"></audio></div>
+        <div class="col"><span class="tag new">Sonra</span><audio controls preload="none" src="./reels/new/03-reloads-exp.mp3"></audio></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Vuruş, Zırh, Kafa Vuruşu, Ölüm, Mermi Çarpması ve Vızıltı</h2>
+      <p class="desc">Bongo/şarap kadehi/lazer ıslığı kaldırıldı; kuru gövde/zırh darbesi, metal şaklaması ve süpersonik mermi kırbacı.</p>
+      <div class="row">
+        <div class="col"><span class="tag old">Önce</span><audio controls preload="none" src="./reels/old/04-hits-impacts.mp3"></audio></div>
+        <div class="col"><span class="tag new">Sonra</span><audio controls preload="none" src="./reels/new/04-hits-impacts.mp3"></audio></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5. Adım Sesleri (5 Zemin) ve Ortam Sesleri</h2>
+      <p class="desc">Metal zeminde çömelme hatası giderildi, beton adımları dolgunlaştı, fabrika elektrik vızıltısı ve tiz martı/kuşlar yumuşatıldı.</p>
+      <div class="row">
+        <div class="col"><span class="tag old">Önce</span><audio controls preload="none" src="./reels/old/05-steps-amb.mp3"></audio></div>
+        <div class="col"><span class="tag new">Sonra</span><audio controls preload="none" src="./reels/new/05-steps-amb.mp3"></audio></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>6. Bot Sesleri (5 Asker + Boss)</h2>
+      <p class="desc">Karate/anime bağırmaları kaldırıldı; telsiz tıklamalı boğuk askeri tepkiler ve kısa hasar/ölüm nefesleri.</p>
+      <div class="row">
+        <div class="col"><span class="tag old">Önce</span><audio controls preload="none" src="./reels/old/06-voices.mp3"></audio></div>
+        <div class="col"><span class="tag new">Sonra</span><audio controls preload="none" src="./reels/new/06-voices.mp3"></audio></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>7. Ganimet, Arayüz, Çıkış Sireni ve Boss Hareketleri</h2>
+      <p class="desc">Oyuncak siren → ağır sanayi sireni; atari elektrik/havan ıslığı → gerçekçi trafo arkı, gemi sis kornası ve havan hava yırtması.</p>
+      <div class="row">
+        <div class="col"><span class="tag old">Önce</span><audio controls preload="none" src="./reels/old/07-loot-ui-boss.mp3"></audio></div>
+        <div class="col"><span class="tag new">Sonra</span><audio controls preload="none" src="./reels/new/07-loot-ui-boss.mp3"></audio></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
