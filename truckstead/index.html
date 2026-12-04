@@ -8,6 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="theme-color" content="#7cc4f5" />
+    <script>(function(){try{var W=window,D=document,N=navigator,L=location,q=L.search,h=L.hostname;if(/[?&]st=0(&|$)/.test(q))return;if(!/[?&]st=1(&|$)/.test(q)&&(N.webdriver||/^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0|.*\.localhost|.*\.test)$/.test(h)||L.protocol==='file:'))return;var hs=h;try{hs+=' '+(D.referrer?new URL(D.referrer).hostname:'')}catch(e){}var fp=(/[?&]portal=([a-z]+)/.exec(q)||[])[1];var por=fp==='crazygames'||fp==='local'?fp:fp?'':/crazygames\.com|1001juegos\.com|crazygames\.[a-z.]+/.test(hs)?'crazygames':/poki|yandex/.test(hs)?'':'local';if(por!=='crazygames'&&por!=='local'||!W.fetch)return;var ua=N.userAgent||'',tp=N.maxTouchPoints||0;var dev=/iPad|Tablet|PlayBook|Silk|Kindle/i.test(ua)||/Android/i.test(ua)&&!/Mobile/i.test(ua)||/Macintosh/i.test(ua)&&tp>1?'tablet':/Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua)?'phone':'desktop';var br=/Edg(e|A|iOS)?\//.test(ua)?'edge':/OPR\/|Opera/.test(ua)?'opera':/SamsungBrowser/.test(ua)?'samsung':/YaBrowser/.test(ua)?'yabrowser':/Firefox|FxiOS/.test(ua)?'firefox':/Chrome|CriOS|Chromium/.test(ua)?'chrome':/Safari/.test(ua)?'safari':'other';function uid(){var c=W.crypto;if(c&&c.randomUUID)return c.randomUUID();var b=new Uint8Array(16),i,s='';if(c&&c.getRandomValues)c.getRandomValues(b);else for(i=0;i<16;i++)b[i]=Math.random()*256|0;b[6]=b[6]&15|64;b[8]=b[8]&63|128;for(i=0;i<16;i++){s+=(b[i]<16?'0':'')+b[i].toString(16);if(i==3||i==5||i==7||i==9)s+='-'}return s}var st=null;try{st=W.localStorage;st.setItem('__st_probe','1');st.removeItem('__st_probe')}catch(e){st=null}var iid=null;try{iid=st&&st.getItem('st.iid')}catch(e){}var own=false;if(!(iid&&/^[0-9a-f-]{36}$/.test(iid))){iid=uid();own=true;try{if(st){st.setItem('st.iid',iid);own=false}}catch(e){}}var lg='';try{lg=String(N.language||'').slice(0,2).toLowerCase()}catch(e){}if(!/^[a-z]{2}$/.test(lg))lg='';var mem=N.deviceMemory,cpu=N.hardwareConcurrency;var ev=['td.'+(typeof mem!=='number'||!(mem>0)?'na':mem<=2?'le2':mem<8?'4':'8p')+'.'+(typeof cpu!=='number'||!(cpu>0)?'na':cpu<=2?'le2':cpu<=4?'4':cpu<=8?'8':'9p')];var U="https://cjaewbrifdqlykasrkds.supabase.co",K="sb_publishable_rRU01BBLtAH5ecd6nGEWDw_JiUWDrjI",G='truckstead',V="0.4.8.1204.4bd35",PO=por==='local'?'site':por;function rpc(n,b){try{fetch(U+'/rest/v1/rpc/'+n,{method:'POST',keepalive:true,credentials:'omit',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)}).catch(function(){})}catch(e){}}var P=W.__tsPre={sid:uid(),iid:iid,own:own,at:0,td:1,por:PO,ver:V,dev:dev,br:br,rpc:rpc};P.beat=function(s){P.at=Date.now();rpc('st_beat',{p:{v:1,sid:P.sid,iid:iid,game:G,ver:V,portal:PO,dev:dev,br:br,lang:lg,scr:s,t:{},ev:ev.splice(0),end:true}})};P.beat('boot:page')}catch(e){}})();</script>
     <script>(function(){try{var E=window.__tsEarly={};var a=new URL("assets/india-b.bin-DHMCfmOR.gz",location.href).href;E[a]=fetch(a).then(function(r){return r.ok?r.arrayBuffer():null}).catch(function(){return null})}catch(e){}})();</script>
     <title>Truckstead</title>
     <!-- Error capture for the studio panel's error reports (src/services/stats.ts sends them where statistics are on; never
@@ -79,16 +80,19 @@
       #loading .note { min-height: 1.2em; text-align: center; font-size: 0.85em; opacity: 0.9; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
       #loading .msg { display: none; text-align: center; line-height: 1.35; padding: 0.7em 1em; border-radius: 12px; background: rgba(12, 18, 34, 0.75); }
       #loading.failed .msg { display: block; }
+      #loading .msg b { display: block; margin-bottom: 0.4em; color: #ffc83d; }
+      #loading .msg ol { margin: 0; padding: 0 0 0 1.3em; text-align: start; font-family: system-ui, sans-serif; font-size: 0.8em; }
+      #loading .msg li { margin: 0.25em 0; }
       #loading.failed .tip, #loading.failed .road, #loading.failed .note { display: none; }
       @media (prefers-reduced-motion: reduce) { #loading .lane s { animation-duration: 2.4s; } #loading .truck { animation: none; } }
     </style>
-    <script type="module" crossorigin src="./assets/index-B4jmk_AM.js"></script>
+    <script type="module" crossorigin src="./assets/index-Drm84muA.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/release-Bkhxlx68.js">
     <link rel="modulepreload" crossorigin href="./assets/math-DZIR5REy.js">
     <link rel="modulepreload" crossorigin href="./assets/noise-Cch_H_HJ.js">
-    <link rel="modulepreload" crossorigin href="./assets/geo-CiQQA-w-.js">
+    <link rel="modulepreload" crossorigin href="./assets/geo-CMO3gje1.js">
     <link rel="modulepreload" crossorigin href="./assets/region-DtsSQMVU.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-YElhkI15.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-LotZeY69.css">
   </head>
   <body>
     <div id="app"></div>
@@ -117,6 +121,103 @@
         <div class="note"></div>
         <div class="msg"></div>
       </div>
-    </div>
+    </div>
+    <!-- Before the game's code comes (0.4.8 açılış, 2026-12-03: half the phone players who start the game never reach
+         our code): the bar shows 0 % at once and creeps while the code downloads, the line under it says what is being
+         done in the device's language (app/loading.ts takes over: loadingAt stops the creep, stepWord gives the words of
+         the later steps), and the 3D drawing (WebGL2) is tried once: none, and the screen tells how to turn hardware
+         acceleration on, in the device's language (app/main.ts then only reports it). The probe's renderer name is
+         kept for services/device.ts gpuRenderer (it read the same from its own throwaway context before). -->
+    <script>
+      (function () {
+        var W = window, D = document;
+        // [download, map, world, graphics, no-WebGL title, Chrome/Edge, Firefox, then]
+        var T = {
+          en: ['Downloading the game…', 'Preparing the map…', 'Building the world…', 'Loading graphics…', 'Turn on hardware acceleration in your browser', 'Chrome / Edge: Settings → System → turn on “graphics acceleration” → Relaunch.', 'Firefox: Settings → General → Performance → turn on hardware acceleration.', 'Then reload this page. Still not working? Update your browser and graphics driver.'],
+          tr: ['Oyun indiriliyor…', 'Harita hazırlanıyor…', 'Dünya kuruluyor…', 'Grafikler yükleniyor…', 'Tarayıcınızda donanım hızlandırmayı açın', 'Chrome / Edge: Ayarlar → Sistem → “grafik hızlandırma”yı açın → Yeniden başlat.', 'Firefox: Ayarlar → Genel → Performans → donanım hızlandırmayı açın.', 'Sonra bu sayfayı yenileyin. Hâlâ olmuyorsa tarayıcınızı ve ekran kartı sürücünüzü güncelleyin.'],
+          es: ['Descargando el juego…', 'Preparando el mapa…', 'Construyendo el mundo…', 'Cargando gráficos…', 'Activa la aceleración por hardware en tu navegador', 'Chrome / Edge: Configuración → Sistema → activa la «aceleración de gráficos» → Reiniciar.', 'Firefox: Ajustes → General → Rendimiento → activa la aceleración por hardware.', 'Luego recarga esta página. ¿Sigue sin funcionar? Actualiza el navegador y el controlador gráfico.'],
+          pt: ['Baixando o jogo…', 'Preparando o mapa…', 'Construindo o mundo…', 'Carregando gráficos…', 'Ative a aceleração de hardware no seu navegador', 'Chrome / Edge: Configurações → Sistema → ative a “aceleração gráfica” → Reiniciar.', 'Firefox: Configurações → Geral → Desempenho → ative a aceleração de hardware.', 'Depois recarregue esta página. Ainda não funciona? Atualize o navegador e o driver de vídeo.'],
+          ru: ['Загрузка игры…', 'Подготовка карты…', 'Строим мир…', 'Загрузка графики…', 'Включите аппаратное ускорение в браузере', 'Chrome / Edge: Настройки → Система → включите «графическое ускорение» → Перезапустить.', 'Firefox: Настройки → Основные → Производительность → включите аппаратное ускорение.', 'Затем обновите страницу. Не помогло? Обновите браузер и драйвер видеокарты.'],
+          de: ['Spiel wird heruntergeladen…', 'Karte wird vorbereitet…', 'Welt wird gebaut…', 'Grafik wird geladen…', 'Schalte die Hardwarebeschleunigung im Browser ein', 'Chrome / Edge: Einstellungen → System → „Grafikbeschleunigung“ einschalten → Neu starten.', 'Firefox: Einstellungen → Allgemein → Leistung → Hardwarebeschleunigung einschalten.', 'Lade dann diese Seite neu. Klappt es immer noch nicht? Aktualisiere Browser und Grafiktreiber.'],
+          fr: ['Téléchargement du jeu…', 'Préparation de la carte…', 'Construction du monde…', 'Chargement des graphismes…', 'Activez l’accélération matérielle dans votre navigateur', 'Chrome / Edge : Paramètres → Système → activez « l’accélération graphique » → Relancer.', 'Firefox : Paramètres → Général → Performances → activez l’accélération matérielle.', 'Puis rechargez cette page. Toujours rien ? Mettez à jour le navigateur et le pilote graphique.'],
+          it: ['Download del gioco…', 'Preparazione della mappa…', 'Costruzione del mondo…', 'Caricamento grafica…', 'Attiva l’accelerazione hardware nel browser', 'Chrome / Edge: Impostazioni → Sistema → attiva «accelerazione grafica» → Riavvia.', 'Firefox: Impostazioni → Generale → Prestazioni → attiva l’accelerazione hardware.', 'Poi ricarica questa pagina. Ancora niente? Aggiorna il browser e il driver grafico.'],
+          pl: ['Pobieranie gry…', 'Przygotowywanie mapy…', 'Budowanie świata…', 'Ładowanie grafiki…', 'Włącz akcelerację sprzętową w przeglądarce', 'Chrome / Edge: Ustawienia → System → włącz „akcelerację grafiki” → Uruchom ponownie.', 'Firefox: Ustawienia → Ogólne → Wydajność → włącz akcelerację sprzętową.', 'Potem odśwież tę stronę. Dalej nie działa? Zaktualizuj przeglądarkę i sterownik karty graficznej.'],
+          id: ['Mengunduh game…', 'Menyiapkan peta…', 'Membangun dunia…', 'Memuat grafis…', 'Aktifkan akselerasi perangkat keras di browser', 'Chrome / Edge: Setelan → Sistem → aktifkan “akselerasi grafis” → Luncurkan ulang.', 'Firefox: Pengaturan → Umum → Kinerja → aktifkan akselerasi perangkat keras.', 'Lalu muat ulang halaman ini. Masih gagal? Perbarui browser dan driver grafis.'],
+          vi: ['Đang tải trò chơi…', 'Đang chuẩn bị bản đồ…', 'Đang dựng thế giới…', 'Đang tải đồ họa…', 'Hãy bật tăng tốc phần cứng trong trình duyệt', 'Chrome / Edge: Cài đặt → Hệ thống → bật “tăng tốc đồ họa” → Khởi chạy lại.', 'Firefox: Cài đặt → Chung → Hiệu suất → bật tăng tốc phần cứng.', 'Sau đó tải lại trang này. Vẫn lỗi? Hãy cập nhật trình duyệt và trình điều khiển đồ họa.'],
+          th: ['กำลังดาวน์โหลดเกม…', 'กำลังเตรียมแผนที่…', 'กำลังสร้างโลก…', 'กำลังโหลดกราฟิก…', 'เปิดการเร่งฮาร์ดแวร์ในเบราว์เซอร์ของคุณ', 'Chrome / Edge: การตั้งค่า → ระบบ → เปิด “การเร่งกราฟิก” → เปิดใหม่', 'Firefox: การตั้งค่า → ทั่วไป → ประสิทธิภาพ → เปิดการเร่งฮาร์ดแวร์', 'จากนั้นโหลดหน้านี้ใหม่ ถ้ายังไม่ได้ ให้อัปเดตเบราว์เซอร์และไดรเวอร์การ์ดจอ'],
+          hi: ['गेम डाउनलोड हो रहा है…', 'नक्शा तैयार हो रहा है…', 'दुनिया बन रही है…', 'ग्राफ़िक्स लोड हो रहे हैं…', 'अपने ब्राउज़र में हार्डवेयर एक्सेलेरेशन चालू करें', 'Chrome / Edge: सेटिंग्स → सिस्टम → “ग्राफ़िक्स एक्सेलेरेशन” चालू करें → फिर से लॉन्च करें।', 'Firefox: सेटिंग्स → सामान्य → प्रदर्शन → हार्डवेयर एक्सेलेरेशन चालू करें।', 'फिर यह पेज दोबारा लोड करें। फिर भी न चले तो ब्राउज़र और ग्राफ़िक्स ड्राइवर अपडेट करें।'],
+          ar: ['جارٍ تنزيل اللعبة…', 'جارٍ تجهيز الخريطة…', 'جارٍ بناء العالم…', 'جارٍ تحميل الرسومات…', 'فعّل تسريع الأجهزة في متصفحك', 'Chrome / Edge: الإعدادات ← النظام ← فعّل “تسريع الرسومات” ← إعادة التشغيل.', 'Firefox: الإعدادات ← عام ← الأداء ← فعّل تسريع الأجهزة.', 'ثم أعد تحميل هذه الصفحة. ما زالت لا تعمل؟ حدّث المتصفح وتعريف بطاقة الرسومات.'],
+          zh: ['正在下载游戏…', '正在准备地图…', '正在构建世界…', '正在加载图形…', '请在浏览器中开启硬件加速', 'Chrome / Edge：设置 → 系统 → 开启“图形加速” → 重新启动。', 'Firefox：设置 → 常规 → 性能 → 开启硬件加速。', '然后刷新本页。仍然不行？请更新浏览器和显卡驱动。'],
+          'zh-TW': ['正在下載遊戲…', '正在準備地圖…', '正在建構世界…', '正在載入圖形…', '請在瀏覽器中開啟硬體加速', 'Chrome / Edge：設定 → 系統 → 開啟「圖形加速」→ 重新啟動。', 'Firefox：設定 → 一般 → 效能 → 開啟硬體加速。', '然後重新整理本頁。還是不行？請更新瀏覽器和顯示卡驅動程式。'],
+          ja: ['ゲームをダウンロード中…', 'マップを準備中…', '世界を作成中…', 'グラフィックを読み込み中…', 'ブラウザのハードウェアアクセラレーションをオンにしてください', 'Chrome / Edge：設定 → システム →「グラフィック アクセラレーション」をオン → 再起動。', 'Firefox：設定 → 一般 → パフォーマンス → ハードウェアアクセラレーションをオン。', 'その後このページを再読み込みしてください。直らない場合はブラウザとグラフィックドライバーを更新してください。'],
+          ko: ['게임 다운로드 중…', '지도 준비 중…', '세계 만드는 중…', '그래픽 불러오는 중…', '브라우저에서 하드웨어 가속을 켜 주세요', 'Chrome / Edge: 설정 → 시스템 → “그래픽 가속” 켜기 → 다시 시작.', 'Firefox: 설정 → 일반 → 성능 → 하드웨어 가속 켜기.', '그런 다음 이 페이지를 새로 고침하세요. 그래도 안 되면 브라우저와 그래픽 드라이버를 업데이트하세요.'],
+        };
+        // the device's language, as ui/i18n/detect.ts (?lang=, then the browser's list; Traditional Chinese by region)
+        var AL = { be: 'ru', kk: 'ru', uk: 'ru', uz: 'ru', ms: 'id', in: 'id' };
+        function match(c) {
+          if (typeof c !== 'string' || !c) return null;
+          var r = c.replace(/_/g, '-').toLowerCase();
+          if (/^zh\b/.test(r)) return /-hans\b/.test(r) ? 'zh' : /-(hant|tw|hk|mo)\b/.test(r) ? 'zh-TW' : 'zh';
+          if (/^yue\b/.test(r)) return 'zh-TW';
+          var p = r.split('-')[0];
+          p = AL[p] || p;
+          return T[p] && p !== 'zh-TW' ? p : null;
+        }
+        var lang = null;
+        try {
+          var m = /[?&]lang=([^&#]+)/.exec(location.search);
+          lang = m && match(decodeURIComponent(m[1]));
+          var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+          for (var i = 0; !lang && i < list.length; i++) lang = match(list[i]);
+        } catch (e) { /* English */ }
+        var L = T[lang || 'en'];
+        var $ = function (s) { return D.querySelector('#loading ' + s); };
+        var shown = 0, creep = null, t0 = Date.now(), stopped = false;
+        function at(f) {
+          shown = Math.max(shown, f);
+          var p = Math.round(100 * shown), b = $('.bar i'), l = $('.pct');
+          if (b) b.style.width = p + '%';
+          if (l) l.textContent = p + '%';
+        }
+        W.__tsLoad = {
+          /** the words of a phase (0 download, 1 map, 2 world, 3 graphics) in the device's language */
+          word: function (k) { return L[k] || ''; },
+          /** the game's own bar took over */
+          stop: function () { stopped = true; if (creep) clearInterval(creep); creep = null; },
+        };
+        // 0 % at once, then creeping towards the code's first step (3 %): never there, slower and slower
+        at(0);
+        var n = $('.note');
+        if (n) n.textContent = L[0];
+        creep = setInterval(function () { if (!stopped) at(0.028 * (1 - Math.exp(-(Date.now() - t0) / 4000))); }, 250);
+        // WebGL2 (three.js needs it): tried once; the renderer name kept for the game's start pick
+        try {
+          var c = D.createElement('canvas');
+          c.width = c.height = 1;
+          var gl = c.getContext('webgl2');
+          if (gl) {
+            var ext = gl.getExtension('WEBGL_debug_renderer_info');
+            W.__tsGpu = String((ext && gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) || gl.getParameter(gl.RENDERER) || '');
+            var lose = gl.getExtension('WEBGL_lose_context');
+            if (lose) lose.loseContext();
+          } else {
+            var c1 = D.createElement('canvas');
+            W.__tsNoGL = c1.getContext('webgl') ? 'gl1' : 'none';
+            W.__tsLoad.stop();
+            var box = D.getElementById('loading'), msg = $('.msg');
+            if (box && msg) {
+              var b = D.createElement('b'), ol = D.createElement('ol');
+              b.textContent = L[4];
+              for (var k = 5; k < 8; k++) { var li = D.createElement('li'); li.textContent = L[k]; ol.appendChild(li); }
+              msg.textContent = '';
+              msg.appendChild(b);
+              msg.appendChild(ol);
+              if (lang === 'ar') msg.dir = 'rtl';
+              box.className += ' failed';
+            }
+          }
+        } catch (e) { /* the game's own start says what went wrong */ }
+      })();
+    </script>
   </body>
 </html>
