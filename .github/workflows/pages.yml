@@ -23,13 +23,25 @@ jobs:
     timeout-minutes: 60
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy2.outputs.page_url || steps.deploy1.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/upload-pages-artifact@v4
         with:
           path: .
-      - id: deploy
+      # The deploy step sometimes cannot see the just-uploaded artifact yet
+      # ("No artifacts named github-pages"); the run's second attempt always
+      # worked. Wait and try once more inside the same run, so the run does not
+      # fail and no failure mail goes out (owner 2026-12-09 "evet ekle").
+      - id: deploy1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 1800000
+      - if: steps.deploy1.outcome == 'failure'
+        run: sleep 60
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
         uses: actions/deploy-pages@v4
         with:
           timeout: 1800000
