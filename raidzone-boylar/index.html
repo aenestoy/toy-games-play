@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raidzone - CrazyGames boyları</title>
+<style>
+html,body{margin:0;height:100%;background:#111418;color:#e8e8e8;font:14px system-ui,sans-serif}
+#bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#1a1f25;border-bottom:1px solid #2c333a}
+#bar button{background:#262d35;color:#e8e8e8;border:1px solid #3a434d;border-radius:6px;padding:7px 10px;font:600 13px system-ui;cursor:pointer}
+#bar button.on{background:#d9a441;color:#111;border-color:#d9a441}
+#bar small{display:block;font-weight:400;opacity:.75;font-size:11px}
+#info{padding:6px 10px;font-size:13px;opacity:.85}
+#stage{position:relative;overflow:hidden}
+#box{position:absolute;left:0;top:0;transform-origin:0 0;box-shadow:0 0 0 1px #d9a441}
+iframe{display:block;border:0;background:#000}
+</style></head><body>
+<div id="bar"></div>
+<div id="info"></div>
+<div id="stage"><div id="box"><iframe id="g" allow="autoplay; fullscreen"></iframe></div></div>
+<script>
+const SIZES=[[800,450,'telefon'],[821,462,'pencere'],[907,510,'pencere'],[1077,606,'pencere'],[1080,607,'tablet'],[1216,684,'pencere'],[1280,720,'tam ekran'],[1366,768,'tam ekran'],[1536,864,'tam ekran'],[1920,1080,'tam ekran']];
+const GAME='../raidzone/';
+const bar=document.getElementById('bar'),box=document.getElementById('box'),g=document.getElementById('g'),stage=document.getElementById('stage'),info=document.getElementById('info');
+let cur=null;
+SIZES.forEach(([w,h,k],i)=>{const b=document.createElement('button');b.innerHTML=`${w}×${h}<small>${k}</small>`;b.onclick=()=>show(i);bar.appendChild(b);});
+function fit(){if(!cur)return;const [w,h]=cur;const aw=innerWidth,ah=innerHeight-stage.getBoundingClientRect().top;stage.style.height=ah+'px';const s=Math.min(1,aw/w,ah/h);box.style.transform=`scale(${s})`;box.style.left=Math.max(0,(aw-w*s)/2)+'px';info.textContent=`Oyun şu an ${w}×${h} (${cur[2]}) boyunda.`+(s<1?` Ekrana sığsın diye %${Math.round(s*100)} küçültülerek gösteriliyor; oyunun gördüğü boy yine ${w}×${h}.`:'');}
+function show(i){cur=SIZES[i];[...bar.children].forEach((b,j)=>b.classList.toggle('on',i===j));g.width=cur[0];g.height=cur[1];g.style.width=cur[0]+'px';g.style.height=cur[1]+'px';g.src=GAME+'?mute=1&size='+cur[0]+'x'+cur[1];location.hash=i;fit();}
+addEventListener('resize',fit);
+show(+(location.hash.slice(1))||0);
+</script></body></html>
