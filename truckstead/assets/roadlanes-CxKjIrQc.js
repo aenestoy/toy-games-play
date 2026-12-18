@@ -1,0 +1,1 @@
+var e=.044,t=.908,n=.33199999999999996,r=.62,i=[.188,.764,.4759999999999999];function a(e,t){return e===1&&t>=10.5}function o(e){return e>=10.5?i[2]*e:Math.max(5.6,s*e)}var s=.712,c=2.15;function l(e,t,n){if(e===1)return Math.max(o(t),n>0?n+c:0);let r=e===2?Math.max(2,.522*t-.3):2;return n>0?Math.max(r,n+c):r}export{r as a,o as c,n as i,a as l,e as n,i as o,t as r,l as s,s as t};
