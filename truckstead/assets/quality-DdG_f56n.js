@@ -1,1 +1,0 @@
-var e={high:{prMax:1.5,view:760,fogFar:740,detail:!0,detailDist:300,water:!0,life:!0,particles:1,cars:24},medium:{prMax:1.25,view:660,fogFar:650,detail:!0,detailDist:160,water:!0,life:!0,particles:.75,cars:16},low:{prMax:1,view:560,fogFar:540,detail:!1,detailDist:0,water:!1,life:!1,particles:.5,cars:10}},t={view:440,fogFar:420,cars:7};export{e as n,t};
