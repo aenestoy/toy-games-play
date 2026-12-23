@@ -14,8 +14,8 @@
         var o = (window.__early = {}), c = navigator.connection || {}, q = location.search, other = /[?&](start|final)=/.test(q);
         var slow = /[?&]slow=1/.test(q) || /2g|3g/.test(c.effectiveType || '') || (c.downlink > 0 && c.downlink < 3);
         var get = function (p) { return fetch('w/' + p).then(function (r) { return r.ok ? r.arrayBuffer() : null; }).catch(function () { return null; }); };
-        var first = ['i.bin', 'a.json', 'b.bin'].concat(other ? [] : ['p/LTFM.json', '7/74_47.bin', '8/148_95.bin']);
-        var then = other ? [] : ['7/74_48.bin', '8/148_96.bin', '8/147_96.bin', '6/37_23.bin', '6/37_24.bin', '6/36_23.bin', '6/36_22.bin', '6/37_22.bin'];
+        var first = ['i.bin', 'a.json', 'b.bin'].concat(other ? [] : ['p/LTFM.json', '6/37_23.bin', '7/74_47.bin', '8/148_95.bin']);
+        var then = other ? [] : ['7/74_48.bin', '8/148_96.bin', '8/147_96.bin', '6/37_24.bin', '6/36_23.bin', '6/36_22.bin', '6/37_22.bin'];
         if (!other && !slow && Math.min(screen.width, screen.height) > 700) then.push('7/73_48.bin', '8/149_96.bin', '6/36_24.bin');
         first.forEach(function (p) { o[p] = get(p); });
         if (!slow) { then.forEach(function (p) { o[p] = get(p); }); return; }
