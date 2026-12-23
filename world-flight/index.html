@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <script>(function(){try{var l=location,q=l.search,a=["st=0"].filter(function(x){return !new RegExp("[?&]"+x.split("=")[0]+"=").test(q)});if(a.length)history.replaceState(null,"",l.pathname+(q?q+"&":"?")+a.join("&")+l.hash)}catch(e){}})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <script>(function () {
+  var W = window, D = document, N = navigator, C = {"game":"world-flight","ver":"0.1.0","needGL":true,"ping":null};
+  var B = (W.__boot = { t0: Date.now(), state: 'page', prev: null, gl: '', device: '', sid: '', doneAt: 0 });
+  var KEY = 'boot.' + C.game, store = null, hid = 0;
+  try { store = W.localStorage; } catch (e) { store = null; }
+  function write() {
+    try { if (store) store.setItem(KEY, JSON.stringify({ s: B.state, h: hid, t: Date.now() })); } catch (e) { /* full or blocked */ }
+  }
+
+  // 1. the previous page's loading
+  try {
+    var raw = store && store.getItem(KEY);
+    if (raw) {
+      var p = JSON.parse(raw);
+      B.prev = { s: String((p && p.s) || '').slice(0, 24), h: !!(p && p.h === 1) };
+    }
+  } catch (e) { B.prev = { s: '', h: false }; }
+  write();
+  D.addEventListener('visibilitychange', function () {
+    if (B.state !== 'done' && D.visibilityState === 'hidden') { hid = 1; write(); }
+  });
+  /** A loading step was reached (short lower-case word); kept in the flag. */
+  B.step = function (s) {
+    if (B.state === 'done') return;
+    B.state = String(s).toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 24) || 'step';
+    write();
+  };
+  /** The player is in the game: the flag goes. */
+  B.done = function () {
+    if (B.state === 'done') return;
+    B.state = 'done';
+    B.doneAt = Date.now() - B.t0;
+    try { if (store) store.removeItem(KEY); } catch (e) { /* blocked */ }
+    if (creep) clearInterval(creep);
+    var y = D.getElementById('boot-yukleme');
+    if (y && y.parentNode) y.parentNode.removeChild(y);
+  };
+  /** The game's own loading share (0..1) once it knows it; until then the bar creeps slowly towards 30 %. */
+  B.progress = function (f) {
+    own = true;
+    bar(f);
+  };
+  var creep = null, own = false, shown = 0;
+  function bar(f) {
+    shown = Math.max(shown, Math.min(1, +f || 0));
+    var p = Math.round(100 * shown), i = D.getElementById('boot-bar'), t = D.getElementById('boot-pct');
+    if (i) i.style.width = p + '%';
+    if (t) t.textContent = p + '%';
+  }
+
+  // 4. device class (packages/analytics deviceClass)
+  var ua = N.userAgent || '', tp = N.maxTouchPoints || 0;
+  B.device = /iPad|Tablet|PlayBook|Silk|Kindle/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua)) || (/Macintosh/i.test(ua) && tp > 1)
+    ? 'tablet' : /Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua) ? 'phone' : 'desktop';
+
+  // the device's language (two letters), for the no-WebGL screen and the note
+  var lang = 'en';
+  try {
+    var m = /[?&]lang=([a-z]{2})/i.exec(location.search);
+    lang = ((m && m[1]) || N.language || (N.languages && N.languages[0]) || 'en').slice(0, 2).toLowerCase();
+  } catch (e) { lang = 'en'; }
+
+  // 2. WebGL
+  try {
+    var c = D.createElement('canvas');
+    var gl = c.getContext('webgl2');
+    B.gl = gl ? 'webgl2' : c.getContext('webgl') || c.getContext('experimental-webgl') ? 'webgl' : 'none';
+    var lose = gl && gl.getExtension('WEBGL_lose_context');
+    if (lose) lose.loseContext();
+  } catch (e) { B.gl = 'none'; }
+  if (B.gl === 'none' && C.needGL) {
+    B.blocked = true;
+    // [title, Chrome/Edge, Firefox, then]
+    var T = {
+      en: ['Turn on hardware acceleration in your browser', 'Chrome / Edge: Settings → System → turn on “graphics acceleration” → Relaunch.', 'Firefox: Settings → General → Performance → turn on hardware acceleration.', 'Then reload this page. Still not working? Update your browser and graphics driver.'],
+      tr: ['Tarayıcınızda donanım hızlandırmayı açın', 'Chrome / Edge: Ayarlar → Sistem → “grafik hızlandırma”yı açın → Yeniden başlat.', 'Firefox: Ayarlar → Genel → Performans → donanım hızlandırmayı açın.', 'Sonra bu sayfayı yenileyin. Hâlâ olmuyorsa tarayıcınızı ve ekran kartı sürücünüzü güncelleyin.'],
+      es: ['Activa la aceleración por hardware en tu navegador', 'Chrome / Edge: Configuración → Sistema → activa la «aceleración de gráficos» → Reiniciar.', 'Firefox: Ajustes → General → Rendimiento → activa la aceleración por hardware.', 'Luego recarga esta página. ¿Sigue sin funcionar? Actualiza el navegador y el controlador gráfico.'],
+      pt: ['Ative a aceleração de hardware no seu navegador', 'Chrome / Edge: Configurações → Sistema → ative a “aceleração gráfica” → Reiniciar.', 'Firefox: Configurações → Geral → Desempenho → ative a aceleração de hardware.', 'Depois recarregue esta página. Ainda não funciona? Atualize o navegador e o driver de vídeo.'],
+      de: ['Schalte die Hardwarebeschleunigung im Browser ein', 'Chrome / Edge: Einstellungen → System → „Grafikbeschleunigung“ einschalten → Neu starten.', 'Firefox: Einstellungen → Allgemein → Leistung → Hardwarebeschleunigung einschalten.', 'Lade dann diese Seite neu. Klappt es immer noch nicht? Aktualisiere Browser und Grafiktreiber.'],
+      fr: ['Activez l’accélération matérielle dans votre navigateur', 'Chrome / Edge : Paramètres → Système → activez « l’accélération graphique » → Relancer.', 'Firefox : Paramètres → Général → Performances → activez l’accélération matérielle.', 'Puis rechargez cette page. Toujours rien ? Mettez à jour le navigateur et le pilote graphique.'],
+      ru: ['Включите аппаратное ускорение в браузере', 'Chrome / Edge: Настройки → Система → включите «графическое ускорение» → Перезапустить.', 'Firefox: Настройки → Основные → Производительность → включите аппаратное ускорение.', 'Затем обновите страницу. Не помогло? Обновите браузер и драйвер видеокарты.'],
+      it: ['Attiva l’accelerazione hardware nel browser', 'Chrome / Edge: Impostazioni → Sistema → attiva «accelerazione grafica» → Riavvia.', 'Firefox: Impostazioni → Generale → Prestazioni → attiva l’accelerazione hardware.', 'Poi ricarica questa pagina. Ancora niente? Aggiorna il browser e il driver grafico.'],
+      pl: ['Włącz akcelerację sprzętową w przeglądarce', 'Chrome / Edge: Ustawienia → System → włącz „akcelerację grafiki” → Uruchom ponownie.', 'Firefox: Ustawienia → Ogólne → Wydajność → włącz akcelerację sprzętową.', 'Potem odśwież tę stronę. Dalej nie działa? Zaktualizuj przeglądarkę i sterownik karty graficznej.'],
+      id: ['Aktifkan akselerasi perangkat keras di browser', 'Chrome / Edge: Setelan → Sistem → aktifkan “akselerasi grafis” → Luncurkan ulang.', 'Firefox: Pengaturan → Umum → Kinerja → aktifkan akselerasi perangkat keras.', 'Lalu muat ulang halaman ini. Masih gagal? Perbarui browser dan driver grafis.'],
+    };
+    var L = T[lang] || T.en;
+    var show = function () {
+      if (D.getElementById('boot-nogl')) return;
+      var box = D.createElement('div'), h = D.createElement('b'), ol = D.createElement('ol');
+      box.id = 'boot-nogl';
+      box.setAttribute('role', 'alert');
+      box.style.cssText = 'position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;' +
+        'padding:24px max(24px,env(safe-area-inset-right)) 24px max(24px,env(safe-area-inset-left));background:#0f1117;color:#f2f4f8;' +
+        'font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:auto';
+      h.style.cssText = 'font-size:20px;margin-bottom:12px';
+      h.textContent = L[0];
+      for (var k = 1; k < 4; k++) { var li = D.createElement('li'); li.textContent = L[k]; ol.appendChild(li); }
+      box.appendChild(h);
+      box.appendChild(ol);
+      D.body.appendChild(box);
+    };
+    B.show = show;
+  } else {
+    // 5. a loading screen before the code (CIHAZ-KONTROL B6/D5, late bug #5: no live progress, players left at 6 s):
+    // the word in the device's language and a bar with its share; B.done() takes it away
+    var W0 = { en: 'Loading…', tr: 'Yükleniyor…', es: 'Cargando…', pt: 'Carregando…', de: 'Wird geladen…', fr: 'Chargement…', ru: 'Загрузка…', it: 'Caricamento…', pl: 'Ładowanie…', id: 'Memuat…' };
+    var load = function () {
+      if (B.state === 'done' || D.getElementById('boot-yukleme')) return;
+      var box = D.createElement('div');
+      box.id = 'boot-yukleme';
+      box.style.cssText = 'position:fixed;inset:0;z-index:98;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;' +
+        'background:#0f1117;color:#9aa3b5;font:18px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;pointer-events:none';
+      box.innerHTML = '<div></div><div style="width:min(60vw,320px);height:8px;border-radius:4px;background:#232837;overflow:hidden">' +
+        '<i id="boot-bar" style="display:block;height:100%;width:0;background:#3fc9a3;transition:width .25s"></i></div><div id="boot-pct">0%</div>';
+      box.firstChild.textContent = W0[lang] || W0.en;
+      D.body.appendChild(box);
+      bar(shown);
+      var t1 = Date.now();
+      creep = setInterval(function () { if (!own) bar(0.3 * (1 - Math.exp(-(Date.now() - t1) / 6000))); }, 250);
+    };
+    B.show = load;
+  }
+
+  // (vite.config.ts puts a one-line call to B.show right after the body tag: the body exists then, and the game's deferred
+  // code has not even started downloading; the DOMContentLoaded call is the fallback)
+  if (B.show) D.addEventListener('DOMContentLoaded', B.show);
+
+  // 6. inside a portal's frame the arrow / space / page keys must not scroll the portal's page (CIHAZ-KONTROL G6: the
+  // template's first check run found ArrowDown / PageDown / End scrolling it). The game still gets every key.
+  W.addEventListener('keydown', function (e) {
+    var t = e.target, n = t && t.tagName;
+    if (n === 'INPUT' || n === 'TEXTAREA' || n === 'SELECT' || n === 'BUTTON' || (t && t.isContentEditable)) return;
+    if (/^(Arrow(Up|Down|Left|Right)|PageUp|PageDown|Home|End| |Spacebar)$/.test(e.key)) e.preventDefault();
+  });
+
+  // 3. "page opened" (only in builds with statistics: C.ping is null otherwise)
+  var P = C.ping;
+  if (P) {
+    try {
+      var q = location.search, h = location.hostname;
+      if (/[?&]st=0(&|$)/.test(q) || !W.fetch) return;
+      if (!/[?&]st=1(&|$)/.test(q) && (N.webdriver || /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0|.*\.localhost|.*\.test)$/.test(h) || location.protocol === 'file:')) return;
+      // the portal as packages/portal decides it: ?portal= first, else the embedding page (CrazyGames), else our own site
+      var hs = h;
+      try { hs += ' ' + (D.referrer ? new URL(D.referrer).hostname : ''); } catch (e) { /* no referrer */ }
+      var fp = (/[?&]portal=([a-z]+)/.exec(q) || [])[1];
+      var por = fp || (/crazygames\.|1001juegos\.com/.test(hs) ? 'crazygames' : /poki|yandex|playgama/.test(hs) ? 'other' : 'local');
+      if (P.portals.indexOf(por) < 0) return;
+      var uid = function () {
+        var cr = W.crypto, b = new Uint8Array(16), s = '', i;
+        if (cr && cr.randomUUID) return cr.randomUUID();
+        if (cr && cr.getRandomValues) cr.getRandomValues(b); else for (i = 0; i < 16; i++) b[i] = (Math.random() * 256) | 0;
+        b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+        for (i = 0; i < 16; i++) { s += (b[i] < 16 ? '0' : '') + b[i].toString(16); if (i === 3 || i === 5 || i === 7 || i === 9) s += '-'; }
+        return s;
+      };
+      var iid = '';
+      try { iid = (store && store.getItem('st.iid')) || ''; } catch (e) { iid = ''; }
+      if (!/^[0-9a-f-]{36}$/.test(iid)) { iid = uid(); try { if (store) store.setItem('st.iid', iid); } catch (e) { /* blocked */ } }
+      B.sid = uid();
+      var br = /Edg(e|A|iOS)?\//.test(ua) ? 'edge' : /OPR\/|Opera/.test(ua) ? 'opera' : /SamsungBrowser/.test(ua) ? 'samsung' : /YaBrowser/.test(ua) ? 'yabrowser'
+        : /Firefox|FxiOS/.test(ua) ? 'firefox' : /Chrome|CriOS|Chromium/.test(ua) ? 'chrome' : /Safari/.test(ua) ? 'safari' : 'other';
+      // the same body as the client's beat (packages/analytics Beat); an end beat, so the server does not hold it back
+      var body = JSON.stringify({ p: { v: 1, sid: B.sid, iid: iid, game: C.game, ver: C.ver, portal: por === 'local' ? 'site' : por, dev: B.device, br: br,
+        lang: /^[a-z]{2}$/.test(lang) ? lang : '', scr: 'boot:page', t: {}, ev: ['page_open', B.gl === 'none' ? 'boot_nogl' : 'boot_gl_' + B.gl], end: true } });
+      var url = P.url.replace(/\/+$/, '') + '/v1/st/beat';
+      if (!(N.sendBeacon && N.sendBeacon(url, body))) {
+        W.fetch(url, { method: 'POST', keepalive: true, credentials: 'omit', headers: { 'Content-Type': 'text/plain' }, body: body })['catch'](function () {});
+      }
+    } catch (e) { /* the note never breaks the page */ }
+  }
+})();
+</script>
+    <title>World Flight</title>
+    <script type="module" crossorigin src="./assets/index-DzYPcHa0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BkSR251J.css">
+  </head>
+  <body>
+    <script>window.__boot && __boot.show && __boot.show();</script>
+    <canvas id="view"></canvas>
+    <div id="ui"></div>
+  </body>
+</html>
