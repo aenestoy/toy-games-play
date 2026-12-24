@@ -10,19 +10,30 @@
     <meta name="robots" content="noindex" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <title>Raid Zone</title>
-    <script type="module" crossorigin src="./assets/index-DgodfjrA.js"></script>
+    <title>Raid Zone</title>
+    <script type="module" crossorigin src="./assets/index-DKd4RTMs.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three.core-CImQxe-r.js">
     <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-6I7IM9le.js">
     <link rel="modulepreload" crossorigin href="./assets/data-CvMyYOMV.js">
-    <link rel="modulepreload" crossorigin href="./assets/world-DZUIlTot.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BnZb6iy4.css">
+    <link rel="modulepreload" crossorigin href="./assets/world-BmBcF8Q4.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-1t2TFALg.css">
   </head>
   <body>
     <canvas id="gl"></canvas>
     <div id="hud"></div>
-    <div id="ui"></div>
+    <div id="ui">
+      <!-- the loading screen (src/main.ts showLoading, src/loadscreen.css): here, so its picture shows before the code is in;
+           low priority: it comes just as soon and the code never waits for it (measured 2026-12-24) -->
+      <div class="loadscr">
+        <img src="./assets/loading-DPOp_4zu.webp" alt="" fetchpriority="low" decoding="async" />
+        <div class="ls-in">
+          <div class="ls-logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27.5 9v14L16 29.5 4.5 23V9z" fill="rgba(227,162,59,.13)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="6.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 6.5v5.6M16 19.9v5.6M6.5 16h5.6M19.9 16h5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="1.7" fill="currentColor"/></svg><b>RAID<span>ZONE</span></b></div>
+          <div class="ls-bar"><i></i></div>
+          <div class="ls-line"></div>
+        </div>
+      </div>
+    </div>
     <div id="touch"></div>
-    <div id="deneme">DENEME</div>
+    <div id="deneme">DENEME</div>
   </body>
 </html>
