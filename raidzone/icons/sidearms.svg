@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="160" viewBox="0 0 640 160">
+<defs>
+ <linearGradient id="metal"><stop stop-color="#12181e"/><stop offset=".08" stop-color="#79838a"/><stop offset=".14" stop-color="#3c454d"/><stop offset=".68" stop-color="#252e36"/><stop offset=".9" stop-color="#4c555b"/><stop offset="1" stop-color="#15191e"/></linearGradient>
+ <linearGradient id="brass" x2="0" y2="1"><stop stop-color="#ffe3a1"/><stop offset=".35" stop-color="#e5a449"/><stop offset="1" stop-color="#7a4618"/></linearGradient>
+</defs>
+<g transform="translate(80 80) rotate(16) translate(-20.5 -50.5)">
+ <path d="M3 6Q3 0 9 0H31L41 7V13H3Z" fill="url(#brass)" stroke="#382715" stroke-width="2"/>
+ <path d="M0 3L7 4L10 10H34L36 6H41V101H0Z" fill="url(#metal)" stroke="#0d1217" stroke-width="3"/>
+ <path d="M6 14H36M10 19V91M29 19V91" stroke="#bac6d2" stroke-opacity=".45" stroke-width="2"/>
+ <circle cx="20.5" cy="26" r="3" fill="#11171b" stroke="#717b81"/><circle cx="20.5" cy="37" r="3" fill="#11171b" stroke="#717b81"/><circle cx="20.5" cy="48" r="3" fill="#11171b" stroke="#717b81"/><circle cx="20.5" cy="59" r="3" fill="#11171b" stroke="#717b81"/>
+ <rect x="-4" y="96" width="49" height="11" rx="3" fill="#161b20" stroke="#636c72" stroke-width="2"/>
+ <path d="M-2 99H43" stroke="#6ca6c2" stroke-width="4"/>
+ <text x="20.5" y="89" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="17" fill="#dde2e6">12</text>
+</g>
+<g transform="translate(240 80) rotate(16) translate(-20.5 -63)">
+ <path d="M3 6Q3 0 9 0H31L41 7V13H3Z" fill="url(#brass)" stroke="#382715" stroke-width="2"/>
+ <path d="M0 3L7 4L10 10H34L36 6H41V126H0Z" fill="url(#metal)" stroke="#0d1217" stroke-width="3"/>
+ <path d="M6 14H36M10 19V116M29 19V116" stroke="#bac6d2" stroke-opacity=".45" stroke-width="2"/>
+ <circle cx="20.5" cy="26" r="3" fill="#11171b" stroke="#717b81"/><circle cx="20.5" cy="37" r="3" fill="#11171b" stroke="#717b81"/><circle cx="20.5" cy="48" r="3" fill="#11171b" stroke="#717b81"/><circle cx="20.5" cy="59" r="3" fill="#11171b" stroke="#717b81"/><circle cx="20.5" cy="70" r="3" fill="#11171b" stroke="#717b81"/><circle cx="20.5" cy="81" r="3" fill="#11171b" stroke="#717b81"/>
+ <rect x="-4" y="121" width="49" height="11" rx="3" fill="#161b20" stroke="#636c72" stroke-width="2"/>
+ <path d="M-2 124H43" stroke="#6ca6c2" stroke-width="4"/>
+ <text x="20.5" y="114" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="17" fill="#dde2e6">18</text>
+</g>
+<g transform="translate(400 80) rotate(16) translate(-23.5 -50.5)">
+ <path d="M3 6Q3 0 9 0H37L47 7V13H3Z" fill="url(#brass)" stroke="#382715" stroke-width="2"/>
+ <path d="M0 3L7 4L10 10H40L42 6H47V101H0Z" fill="url(#metal)" stroke="#0d1217" stroke-width="3"/>
+ <path d="M6 14H42M10 19V91M35 19V91" stroke="#bac6d2" stroke-opacity=".45" stroke-width="2"/>
+ <circle cx="23.5" cy="26" r="3" fill="#11171b" stroke="#717b81"/><circle cx="23.5" cy="37" r="3" fill="#11171b" stroke="#717b81"/><circle cx="23.5" cy="48" r="3" fill="#11171b" stroke="#717b81"/><circle cx="23.5" cy="59" r="3" fill="#11171b" stroke="#717b81"/>
+ <rect x="-4" y="96" width="55" height="11" rx="3" fill="#161b20" stroke="#636c72" stroke-width="2"/>
+ <path d="M-2 99H49" stroke="#db9e47" stroke-width="4"/>
+ <text x="23.5" y="89" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="17" fill="#dde2e6">15</text>
+</g>
+<g transform="translate(560 80) rotate(16) translate(-23.5 -63)">
+ <path d="M3 6Q3 0 9 0H37L47 7V13H3Z" fill="url(#brass)" stroke="#382715" stroke-width="2"/>
+ <path d="M0 3L7 4L10 10H40L42 6H47V126H0Z" fill="url(#metal)" stroke="#0d1217" stroke-width="3"/>
+ <path d="M6 14H42M10 19V116M35 19V116" stroke="#bac6d2" stroke-opacity=".45" stroke-width="2"/>
+ <circle cx="23.5" cy="26" r="3" fill="#11171b" stroke="#717b81"/><circle cx="23.5" cy="37" r="3" fill="#11171b" stroke="#717b81"/><circle cx="23.5" cy="48" r="3" fill="#11171b" stroke="#717b81"/><circle cx="23.5" cy="59" r="3" fill="#11171b" stroke="#717b81"/><circle cx="23.5" cy="70" r="3" fill="#11171b" stroke="#717b81"/><circle cx="23.5" cy="81" r="3" fill="#11171b" stroke="#717b81"/>
+ <rect x="-4" y="121" width="55" height="11" rx="3" fill="#161b20" stroke="#636c72" stroke-width="2"/>
+ <path d="M-2 124H49" stroke="#db9e47" stroke-width="4"/>
+ <text x="23.5" y="114" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="17" fill="#dde2e6">23</text>
+</g>
+</svg>

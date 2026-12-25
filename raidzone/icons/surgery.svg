@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+<defs>
+<linearGradient id="canvas" x2=".15" y2="1"><stop stop-color="#39887f"/><stop offset=".54" stop-color="#20544f"/><stop offset="1" stop-color="#10282c"/></linearGradient>
+<linearGradient id="webbing" x2="0" y2="1"><stop stop-color="#afb5a3"/><stop offset=".22" stop-color="#384344"/><stop offset=".85" stop-color="#232d30"/><stop offset="1" stop-color="#0b1113"/></linearGradient>
+</defs>
+<g transform="rotate(-12 80 80)" stroke-linejoin="round">
+<path d="M48 38V23Q49 16 56 16H106Q114 16 114 24V39" stroke="#0b1217" stroke-width="13" fill="none"/>
+<path d="M48 36V24Q48 16 56 16H106Q114 16 114 24V37" stroke="#83918b" stroke-width="5" fill="none"/>
+<rect x="12" y="33" width="136" height="108" rx="17" fill="#142327" stroke="#0b1518" stroke-width="5"/>
+<rect x="12" y="28" width="136" height="101" rx="15" fill="url(#canvas)" stroke="#89b2a4" stroke-width="3"/>
+<rect x="18" y="34" width="124" height="89" rx="10" fill="none" stroke="#a7cebb" stroke-dasharray="3 3"/>
+<path d="M28 28h16v105H28zm88 0h16v105h-16z" fill="url(#webbing)" stroke="#182325" stroke-width="3"/>
+<path d="M25 92h22v20H25zm88 0h22v20h-22z" fill="#d2a254" stroke="#202724" stroke-width="4"/>
+<rect x="49" y="42" width="62" height="58" rx="9" fill="#e2e5dc" stroke="#123331" stroke-width="4"/>
+<path d="M72 49h16v14h14v16H88v14H72V79H58V63h14z" fill="#16786d"/>
+<path d="M55 111h50" stroke="#ffbc4a" stroke-width="6"/>
+</g></svg>
